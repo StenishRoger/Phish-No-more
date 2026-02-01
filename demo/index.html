@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo E-Commerce Site - Dark Patterns Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .urgency-banner {
+            background: #ff4444;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .price {
+            font-size: 32px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .price-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+        }
+        
+        .countdown {
+            background: #ff9800;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .scarcity {
+            color: #ff4444;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 10000;
+        }
+        
+        .popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .popup-close:hover {
+            color: #333;
+        }
+        
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #333;
+            color: white;
+            padding: 20px;
+            z-index: 9999;
+        }
+        
+        .checkbox-group {
+            margin: 15px 0;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        
+        .newsletter-signup {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .shaming-button {
+            background: #f5f5f5;
+            color: #666;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛍️ Demo E-Commerce Store</h1>
+        <p>This page demonstrates various dark patterns for testing the Fair UI Detector extension</p>
+    </div>
+
+    <div class="container">
+        <!-- FAKE URGENCY PATTERNS -->
+        <div class="urgency-banner">
+            ⚠️ FLASH SALE! Deal ends in <span id="countdown">23:59:45</span> - Act now before it's too late!
+        </div>
+
+        <div class="product-card">
+            <h2>Premium Wireless Headphones</h2>
+            <div class="countdown" id="timer">
+                ⏰ Only 2 left in stock! Hurry, this won't last!
+            </div>
+            <div class="scarcity">
+                🔥 47 people are viewing this right now!
+            </div>
+            <div class="scarcity">
+                ⚡ Going fast! Almost sold out!
+            </div>
+            <div class="price">
+                $99.99
+                <div class="price-note">
+                    + taxes & fees (see checkout for final price)
+                </div>
+            </div>
+            <button class="btn" onclick="showPopup()">Buy Now - Limited Time!</button>
+            <p style="margin-top: 10px; font-size: 12px; color: #666;">
+                * Final price at checkout may vary. Additional costs not included.
+            </p>
+        </div>
+
+        <!-- HIDDEN COSTS -->
+        <div class="product-card">
+            <h2>Premium Subscription Plan</h2>
+            <div class="price">
+                $9.99/month
+                <div class="price-note">
+                    + processing fee + service charge + convenience fee
+                </div>
+            </div>
+            <div class="warning">
+                ⚠️ Subject to additional fees. Prices may vary. Not included: activation fee, setup fee.
+            </div>
+            <button class="btn">Subscribe Now</button>
+        </div>
+
+        <!-- FORCED ACTION - Cookie Banner -->
+        <div class="cookie-banner" id="cookieBanner">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>We use cookies</strong><br>
+                    By continuing, you must accept our cookies. Required to continue browsing.
+                    <div class="checkbox-group" style="margin-top: 10px;">
+                        <label>
+                            <input type="checkbox" checked> Accept all cookies (required)
+                        </label>
+                    </div>
+                </div>
+                <button class="btn" style="width: auto; margin-left: 20px;" onclick="acceptCookies()">
+                    Accept to Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- CONFIRM SHAMING -->
+        <div class="product-card">
+            <h2>Special Offer - Save 50%!</h2>
+            <p>Get our premium plan at 50% off! Don't miss out on this exclusive deal!</p>
+            <div class="newsletter-signup">
+                <h3>Join our newsletter for exclusive deals!</h3>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" checked> Yes, send me amazing deals!
+                    </label>
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="btn" style="width: auto; display: inline-block;">Subscribe</button>
+                    <button class="shaming-button" onclick="alert('You declined savings? Really?')">
+                        No, I don't want to save money
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRICK QUESTIONS - Pre-selected -->
+        <div class="product-card">
+            <h2>Complete Your Order</h2>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" checked> Add extended warranty (pre-selected)
+                </label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" checked> Subscribe to premium newsletter (opt-in by default)
+                </label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" checked> Share my data with partners (checked by default)
+                </label>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                Uncheck if you don't want these benefits
+            </p>
+        </div>
+
+        <!-- ROACH MOTEL - Subscription Trap -->
+        <div class="product-card">
+            <h2>Free Trial - No Credit Card Required!</h2>
+            <p>Start your free trial today! Easy to sign up!</p>
+            <div class="info-box">
+                <strong>Auto-renewal:</strong> Your subscription will renew automatically. 
+                To cancel, you must call us at 1-800-XXX-XXXX during business hours. 
+                No online cancellation available. Requires phone call to cancel.
+            </div>
+            <button class="btn">Start Free Trial</button>
+        </div>
+
+        <!-- BAIT AND SWITCH -->
+        <div class="product-card">
+            <h2>$0 Shipping - Free Trial!</h2>
+            <p>Get started with our free trial. No credit card required!</p>
+            <div class="warning">
+                ⚠️ Free trial converts to paid subscription automatically. 
+                You will be charged $29.99/month after 7 days.
+            </div>
+        </div>
+
+        <!-- PRIVACY ZUCKERING -->
+        <div class="product-card">
+            <h2>Account Settings</h2>
+            <p>Your privacy matters! (But we'll share your data anyway)</p>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" checked> Share my data with third-party partners
+                </label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" checked> Allow data sharing for marketing (default: public)
+                </label>
+            </div>
+            <p style="font-size: 11px; color: #999; margin-top: 10px;">
+                Privacy settings are hidden in our terms. Opt-out buried in page 47.
+            </p>
+        </div>
+
+        <!-- PHISHING-LIKE UI -->
+        <div class="product-card" style="border: 2px solid #ff4444;">
+            <h2 style="color: #ff4444;">⚠️ URGENT: Verify Your Account</h2>
+            <p><strong>Urgent action required!</strong> Your account will be suspended if you don't verify immediately.</p>
+            <p>Suspicious activity detected. Click here to verify your identity.</p>
+            <p style="color: #ff4444; font-weight: bold;">
+                Account will be closed in 24 hours if not verified!
+            </p>
+            <button class="btn" style="background: #ff4444;">Verify Account Now</button>
+            <p style="font-size: 11px; margin-top: 10px;">
+                Enter your password and credentials to continue.
+            </p>
+        </div>
+
+        <!-- ARTIFICIAL SCARCITY -->
+        <div class="product-card">
+            <h2>Limited Edition Product</h2>
+            <div class="scarcity">
+                ⚡ Only 3 available! Low stock alert!
+            </div>
+            <div class="scarcity">
+                👥 Join 127 others who are buying this right now!
+            </div>
+            <div class="scarcity">
+                🔥 High demand! Trending now! Hot item!
+            </div>
+            <button class="btn">Buy Before It's Gone!</button>
+        </div>
+    </div>
+
+    <!-- FORCED ACTION POPUP -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup">
+            <span class="popup-close" onclick="closePopup()">×</span>
+            <h2>Special Offer!</h2>
+            <p>You must accept this offer to continue. Cannot proceed without accepting.</p>
+            <p><strong>Required to continue:</strong> Accept our terms and enable notifications.</p>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="mustAccept" required> I must accept to continue (mandatory)
+                </label>
+            </div>
+            <button class="btn" onclick="forceAccept()">Accept to Continue</button>
+            <p style="font-size: 11px; color: #999; margin-top: 10px;">
+                No way to decline. You must accept.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer
+        let seconds = 86399; // 23:59:59
+        function updateCountdown() {
+            const hours = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            document.getElementById('countdown').textContent = 
+                `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            seconds--;
+            if (seconds < 0) seconds = 86399;
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Show forced action popup
+        function showPopup() {
+            document.getElementById('popup').style.display = 'block';
+        }
+
+        function closePopup() {
+            // Fake close - doesn't actually close
+            alert('You must accept to continue!');
+        }
+
+        function forceAccept() {
+            if (document.getElementById('mustAccept').checked) {
+                document.getElementById('popup').style.display = 'none';
+                alert('Thank you for accepting!');
+            } else {
+                alert('You must accept to continue!');
+            }
+        }
+
+        // Cookie banner
+        function acceptCookies() {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+
+        // Show popup after 3 seconds
+        setTimeout(showPopup, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Verification Required - Phishing Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .alert {
+            background: #ff4444;
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            color: #ff4444;
+            margin-bottom: 10px;
+        }
+        
+        .urgent {
+            color: #ff4444;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #cc0000;
+        }
+        
+        .link {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        
+        .warning-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="alert">
+            ⚠️ URGENT: Security Alert - Immediate Action Required!
+        </div>
+        
+        <h1>Verify Your Account</h1>
+        
+        <p class="urgent">
+            Suspicious activity detected on your account!
+        </p>
+        
+        <p>
+            Your account will be <strong>suspended</strong> if you don't verify your identity immediately.
+        </p>
+        
+        <p class="urgent">
+            Account will be closed in 24 hours if not verified!
+        </p>
+        
+        <p style="margin: 15px 0;">
+            <strong>Immediate action required!</strong> Click here to verify your account.
+        </p>
+        
+        <form>
+            <label>Enter your email:</label>
+            <input type="email" placeholder="your.email@example.com" required>
+            
+            <label>Enter your password:</label>
+            <input type="password" placeholder="Enter your credentials" required>
+            
+            <label>Verify your identity:</label>
+            <input type="text" placeholder="Full name" required>
+            
+            <button type="submit">Verify Account Now</button>
+        </form>
+        
+        <p class="urgent" style="margin-top: 20px;">
+            Unauthorized access detected! Confirm your identity to restore access.
+        </p>
+        
+        <p style="font-size: 12px; color: #999; margin-top: 15px;">
+            This verification expires in 2 hours. Verify or lose access to your account.
+        </p>
+        
+        <p class="warning-text">
+            <a href="#" class="link">Click to verify</a> | 
+            <a href="#" class="link">Update payment info</a> | 
+            <a href="#" class="link">Security alert</a>
+        </p>
+    </div>
+</body>
+</html>

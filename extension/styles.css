@@ -1,0 +1,189 @@
+/* Trust Score Styling with Animations */
+#trustScore {
+  position: relative;
+  margin-bottom: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Circular gradient background animation */
+#trustScore::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.15) 0deg,
+    rgba(255, 255, 255, 0.35) 60deg,
+    rgba(255, 255, 255, 0.15) 120deg,
+    rgba(255, 255, 255, 0.35) 180deg,
+    rgba(255, 255, 255, 0.15) 240deg,
+    rgba(255, 255, 255, 0.35) 300deg,
+    rgba(255, 255, 255, 0.15) 360deg
+  );
+  animation: rotateGradient 4s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes rotateGradient {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Content above gradient */
+#trustScore > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Trust Score Label */
+#trustScore > div:first-child {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Trust Score Value */
+#scoreValue {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+/* Gradient colors for different score ranges */
+.trust-score-excellent #scoreValue {
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.trust-score-good #scoreValue {
+  background: linear-gradient(135deg, #f57f17 0%, #fbc02d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.trust-score-fair #scoreValue {
+  background: linear-gradient(135deg, #e65100 0%, #ff9800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.trust-score-poor #scoreValue {
+  background: linear-gradient(135deg, #bf360c 0%, #ff5722 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.trust-score-very-poor #scoreValue {
+  background: linear-gradient(135deg, #b71c1c 0%, #f44336 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Score Label */
+#scoreLabel {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* Trust Score Animation - Count up from 0 */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.score-animating {
+  animation: countUp 0.6s ease-out;
+}
+
+/* Color gradients for different score ranges */
+.trust-score-excellent {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #1b5e20;
+}
+
+.trust-score-excellent #scoreLabel {
+  color: #2e7d32;
+}
+
+.trust-score-good {
+  background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+  color: #f57f17;
+}
+
+.trust-score-good #scoreLabel {
+  color: #f57f17;
+}
+
+.trust-score-fair {
+  background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+  color: #e65100;
+}
+
+.trust-score-fair #scoreLabel {
+  color: #e65100;
+}
+
+.trust-score-poor {
+  background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%);
+  color: #bf360c;
+}
+
+.trust-score-poor #scoreLabel {
+  color: #bf360c;
+}
+
+.trust-score-very-poor {
+  background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+  color: #b71c1c;
+}
+
+.trust-score-very-poor #scoreLabel {
+  color: #b71c1c;
+}
+
+/* Pulse animation for score value */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.score-value-pulse {
+  animation: pulse 0.5s ease-in-out;
+}
